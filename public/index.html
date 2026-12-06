@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papa Johns · Hot, fresh pizza</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d62828;--red2:#a81c1c;--green:#1b7a3e;--green2:#125c2d;--cream:#fff7e8;--ink:#2a1a14;--card:#fff;--line:#f0dfc2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 Nunito,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;margin:0;line-height:1.1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--red)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{font-family:"Bowlby One";font-size:22px;margin-right:auto;display:flex;gap:8px;align-items:center}
+.logo span{display:inline-block;animation:spin 8s linear infinite}
+nav a{color:#fff;text-decoration:none;font-weight:800}
+nav a:hover{color:#ffd9a0}
+.cartbtn{background:var(--red);color:#fff;border:0;border-radius:99px;height:44px;padding:0 20px;font:800 16px Nunito;cursor:pointer;transition:transform .2s}
+.cartbtn:hover{transform:scale(1.06)}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.25) rotate(-4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* hero */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding-top:60px;padding-bottom:80px}
+.hero h1{font-size:clamp(38px,6vw,68px);text-shadow:4px 4px 0 var(--green2)}
+.hero p{font-size:19px;max-width:44ch}
+.btn{display:inline-block;border:0;border-radius:14px;padding:0 30px;height:52px;line-height:52px;font:800 17px Nunito;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn.g{background:var(--green);color:#fff;box-shadow:0 6px 0 var(--green2)}
+.btn.w{background:#fff;color:var(--red);box-shadow:0 6px 0 #e7c9a5;margin-left:10px}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+.pizza{width:min(380px,80vw);margin:auto;animation:spin 30s linear infinite;filter:drop-shadow(0 20px 20px #0004)}
+.leaf{position:absolute;font-size:34px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-22px) rotate(20deg)}}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:40px;fill:var(--cream)}
+.ribbon{background:var(--green);color:#fff;overflow:hidden;white-space:nowrap;font-family:"Bowlby One";padding:12px 0}
+.ribbon div{display:inline-block;animation:slide 25s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:70px 0}
+h2{font-size:clamp(30px,5vw,46px);color:var(--red);text-align:center}
+h2 small{display:block;font:800 17px Nunito;color:var(--green);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.tabs{display:flex;justify-content:center;gap:10px;margin:28px 0}
+.tabs button{border:2px solid var(--green);background:#fff;color:var(--green);font:800 16px Nunito;height:44px;padding:0 24px;border-radius:99px;cursor:pointer;transition:.2s}
+.tabs button.on,.tabs button:hover{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;text-align:center;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 18px 30px -14px #0004;border-color:var(--red)}
+.emo{font-size:62px;transition:transform .3s}
+.card:hover .emo{transform:scale(1.2) rotate(12deg)}
+.card h3{font-size:20px;color:var(--green);margin:6px 0}
+.card p{margin:0 0 14px;color:#6b5547;font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row b{font-size:21px;color:var(--red)}
+.add{background:var(--red);color:#fff;border:0;border-radius:12px;height:44px;padding:0 18px;font:800 15px Nunito;cursor:pointer}
+.add:hover{background:var(--red2)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+/* reservation */
+.res{background:var(--green);color:#fff}
+.res h2{color:#fff}.res h2 small{color:#ffd9a0}
+.form{background:#fff;color:var(--ink);border-radius:26px;padding:30px;max-width:720px;margin:30px auto 0;box-shadow:0 10px 0 var(--red)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:800;font-size:14px;margin:12px 0 4px;color:var(--green2)}
+input,select,textarea{width:100%;font:400 16px Nunito;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid #1b7a3e55;border-color:var(--green)}
+.err{color:var(--red);font-weight:800;min-height:24px;margin:10px 0 0}
+.ok{text-align:center;padding:20px}
+.ok .big{font-size:70px;animation:pop .6s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
+/* drawer */
+.shade{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:.3s;z-index:30}
+.shade.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:#fff;z-index:40;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1);padding:22px;overflow-y:auto;border-left:6px solid var(--red)}
+aside.on{transform:none}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line span{flex:1}
+.q button{width:32px;height:32px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--green);font-weight:800;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:800;margin:6px 0}
+.steps{display:flex;justify-content:space-between;margin:26px 0;position:relative}
+.steps i{font-style:normal;text-align:center;font-size:13px;font-weight:800;color:#b9a99a;flex:1}
+.steps i b{display:block;width:38px;height:38px;line-height:38px;margin:0 auto 4px;border-radius:50%;background:var(--line);font-size:19px}
+.steps i.on{color:var(--green)}.steps i.on b{background:var(--green);animation:pop .5s}
+footer{background:var(--ink);color:#e9d9c5;text-align:center;padding:40px 22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:14px;font-weight:800;transition:.35s;z-index:60}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:760px){.hero .wrap,.f2{grid-template-columns:1fr}.pizza{width:240px}nav .links{display:none}.btn.w{margin:12px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo"><span>🍕</span> Papa Johns</div>
+<div class="links" style="display:flex;gap:22px"><a href="#menu">Menu</a><a href="#reserve">Reserve</a></div>
+<button class="cartbtn" id="cartbtn">🛒 Cart <b id="count">0</b></button></div></nav>
+
+<header class="hero">
+<span class="leaf" style="left:6%;top:18%">🌿</span><span class="leaf" style="left:46%;top:10%;animation-delay:-2s">🍅</span><span class="leaf" style="right:6%;bottom:22%;animation-delay:-4s">🌿</span>
+<div class="wrap"><div>
+<h1>Hot, fresh &amp; made with love.</h1>
+<p>Hand-stretched dough, tomatoes from the vine and cheese all the way to the crust. Order for pickup or delivery, or book a table for the family.</p>
+<a class="btn g" href="#menu">Order now</a><a class="btn w" href="#reserve">Book a table</a></div>
+<svg class="pizza" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#e9a94a"/><circle cx="100" cy="100" r="84" fill="#c0392b"/><circle cx="100" cy="100" r="78" fill="#f7d774"/>
+<g fill="#b3201f"><circle cx="70" cy="70" r="14"/><circle cx="125" cy="60" r="14"/><circle cx="140" cy="115" r="14"/><circle cx="90" cy="130" r="14"/><circle cx="55" cy="115" r="12"/><circle cx="105" cy="95" r="11"/></g>
+<g fill="#1b7a3e"><path d="M80 95q12-14 22 0q-10 12-22 0z"/><path d="M118 135q12-14 22 0q-10 12-22 0z"/><path d="M60 140q10-12 18 0q-9 10-18 0z"/><path d="M125 80q10-12 18 0q-9 10-18 0z"/></g></svg>
+</div>
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20Q150 0 300 20T600 20T900 20T1200 20V40H0z"/></svg>
+</header>
+<div class="ribbon"><div id="rib"></div></div>
+
+<section id="menu"><div class="wrap"><h2><small>Fresh from the oven</small>Our menu</h2>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"><p style="text-align:center;grid-column:1/-1">Loading the menu…</p></div></div></section>
+
+<section class="res" id="reserve"><div class="wrap"><h2><small>Dine with us</small>Reserve a table</h2>
+<div class="form reveal" id="rform">
+<div class="f2"><div><label for="rn">Your name</label><input id="rn" maxlength="60" autocomplete="name"></div><div><label for="rp">Phone</label><input id="rp" type="tel" autocomplete="tel"></div>
+<div><label for="rd">Date</label><input id="rd" type="date"></div><div><label for="rg">Guests</label><select id="rg"></select></div></div>
+<label for="rt">Time</label><select id="rt"><option value="">Pick a date first</option></select>
+<label for="rnote">Notes (birthday, allergies…)</label><textarea id="rnote" rows="2" maxlength="200"></textarea>
+<p class="err" id="rerr"></p><button class="btn g" id="rgo" style="width:100%">Book my table</button></div>
+<div class="form ok" id="rok" hidden></div></div></section>
+
+<footer><h3 style="color:#fff;font-size:24px">🍕 Papa Johns</h3><p>Open daily 11:00 to 22:00 · 12 Pizza Street · +1 555 0100<br>Made with 🍅 and 🌿</p></footer>
+
+<div class="shade" id="shade"></div>
+<aside id="drawer"><div class="row"><h3 style="color:var(--green)">Your order</h3><button class="add" id="close">✕</button></div>
+<div id="cartbody"></div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), money=c=>{const v=c/100;return (Number.isInteger(v)?v:v.toFixed(2))+" EGP"};
+let MENU=[], cart={}, cat="pizza", key=null, es=null;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)};
+const post=(u,b,h={})=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json",...h},body:JSON.stringify(b)}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw d;return d});
+$("#rib").innerHTML=Array(8).fill("🍕 FRESH DOUGH · 🌿 REAL BASIL · 🍅 SWEET TOMATOES · 🧀 EXTRA CHEESE · ").join("");
+
+/* reveal on scroll */
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.12});
+const watch=()=>document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
+
+/* menu */
+fetch("/api/menu").then(r=>r.json()).then(m=>{MENU=m;
+  $("#tabs").innerHTML=["pizza","sides","drinks"].map(c=>`<button data-c="${c}" class="${c==cat?"on":""}">${c[0].toUpperCase()+c.slice(1)}</button>`).join("");
+  draw()}).catch(()=>$("#grid").innerHTML='<p style="text-align:center;grid-column:1/-1">Start the server with <b>npm start</b> to load the menu.</p>');
+function draw(){$("#grid").innerHTML=MENU.filter(i=>i.cat==cat).map(i=>`<article class="card reveal"><div class="emo">${i.emoji}</div><h3>${i.name}</h3><p>${i.desc}</p><div class="row"><b>${money(i.price)}</b><button class="add" data-add="${i.id}">Add +</button></div></article>`).join("");watch()}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));draw()};
+$("#grid").onclick=e=>{const b=e.target.closest("[data-add]");if(!b)return;cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;upd();toast("Added to your cart 🍕");$("#cartbtn").classList.remove("bump");void $("#cartbtn").offsetWidth;$("#cartbtn").classList.add("bump")};
+
+/* cart */
+const lines=()=>Object.entries(cart).map(([id,q])=>({...MENU.find(m=>m.id==id),q}));
+const sub=()=>lines().reduce((n,l)=>n+l.price*l.q,0);
+function upd(){$("#count").textContent=Object.values(cart).reduce((a,b)=>a+b,0);if($("#drawer").classList.contains("on")&&!es)showCart()}
+const open=v=>{$("#drawer").classList.toggle("on",v);$("#shade").classList.toggle("on",v);if(v&&!es)showCart()};
+$("#cartbtn").onclick=()=>open(true);$("#close").onclick=$("#shade").onclick=()=>open(false);
+function showCart(){
+  const L=lines();
+  if(!L.length){$("#cartbody").innerHTML='<p style="text-align:center;margin-top:50px">Your cart is empty.<br><span style="font-size:60px">🍕</span></p>';return}
+  $("#cartbody").innerHTML=L.map(l=>`<div class="line"><span>${l.emoji} ${l.name}<br><small>${money(l.price)}</small></span><div class="q"><button data-m="${l.id}">−</button> <b>${l.q}</b> <button data-p="${l.id}">+</button></div></div>`).join("")+
+  `<label>Name</label><input id="on" maxlength="60"><label>Phone</label><input id="op" type="tel">
+  <label>How do you want it?</label><select id="ot"><option value="pickup">Pickup (free)</option><option value="delivery">Delivery (+30 EGP, min 200 EGP)</option></select>
+  <div id="adw" hidden><label>Address</label><input id="oa" maxlength="150"></div><label>Notes</label><input id="onote" maxlength="200">
+  <div class="tot" style="margin-top:16px"><span>Subtotal</span><span>${money(sub())}</span></div><div class="tot"><span>Delivery</span><span id="fee">0 EGP</span></div>
+  <div class="tot" style="font-size:22px;color:var(--red)"><span>Total</span><span id="tt">${money(sub())}</span></div>
+  <p class="err" id="oerr"></p><button class="btn g" id="place" style="width:100%">Place order</button>`;
+  $("#ot").onchange=()=>{const d=$("#ot").value=="delivery";$("#adw").hidden=!d;$("#fee").textContent=d?"30 EGP":"0 EGP";$("#tt").textContent=money(sub()+(d?3000:0))};
+  $("#place").onclick=place}
+$("#cartbody").addEventListener("click",e=>{const m=e.target.dataset.m,p=e.target.dataset.p;if(!m&&!p)return;const id=m||p;cart[id]=(cart[id]||0)+(p?1:-1);if(cart[id]<1)delete cart[id];upd();showCart()});
+
+async function place(){
+  const btn=$("#place");btn.disabled=true;btn.textContent="Sending…";key=key||crypto.randomUUID();
+  try{const o=await post("/api/orders",{name:$("#on").value,phone:$("#op").value,type:$("#ot").value,address:$("#oa").value,note:$("#onote").value,items:Object.entries(cart).map(([id,qty])=>({id,qty}))},{"Idempotency-Key":key});
+    cart={};key=null;upd();track(o)}
+  catch(e){$("#oerr").textContent=e.error||"Can’t reach the kitchen. Is the server running?";btn.disabled=false;btn.textContent="Place order"}}
+const ICON={received:"📝",baking:"🔥",ready:"✅",on_the_way:"🛵",delivered:"🏠"},LABEL={received:"Received",baking:"Baking",ready:"Ready!",on_the_way:"On the way",delivered:"Delivered"};
+function track(o){
+  $("#cartbody").innerHTML=`<div class="ok"><div class="big">🎉</div><h3 style="color:var(--green)">Order placed!</h3><p>Order <b id="oid"></b> · ${money(o.total)}</p></div><div class="steps">${o.flow.map(s=>`<i id="s-${s}"><b>${ICON[s]}</b>${LABEL[s]}</i>`).join("")}</div><p style="text-align:center" id="msg">We got it.</p><button class="btn g" style="width:100%" id="again">Order more</button>`;
+  $("#oid").textContent=o.id;
+  es=new EventSource("/api/orders/"+o.id+"/stream");
+  es.onmessage=e=>{const s=JSON.parse(e.data).status,i=o.flow.indexOf(s);o.flow.forEach((f,j)=>$("#s-"+f)?.classList.toggle("on",j<=i));$("#msg").textContent=LABEL[s]+(i==o.flow.length-1?" · enjoy your pizza! 🍕":"…");if(i==o.flow.length-1){es.close()}};
+  $("#again").onclick=()=>{es&&es.close();es=null;open(false);showCart()}}
+
+/* reservations */
+const d=new Date(),pad=n=>String(n).padStart(2,"0"),iso=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+$("#rd").min=iso;$("#rd").value=iso;
+$("#rg").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i==1?"selected":""}>${i+1} ${i?"guests":"guest"}</option>`).join("");
+async function slots(){
+  if(!$("#rd").value)return;
+  try{const s=await fetch(`/api/availability?date=${$("#rd").value}&guests=${$("#rg").value}`).then(r=>r.json());
+    $("#rt").innerHTML='<option value="">Choose a time</option>'+s.map(x=>`<option value="${x.time}" ${x.ok?"":"disabled"}>${x.time}${x.ok?"":" (full)"}</option>`).join("")}
+  catch(e){$("#rt").innerHTML='<option value="">Server offline</option>'}}
+$("#rd").onchange=$("#rg").onchange=slots;slots();
+$("#rgo").onclick=async()=>{
+  $("#rerr").textContent="";
+  try{const r=await post("/api/reservations",{name:$("#rn").value,phone:$("#rp").value,date:$("#rd").value,time:$("#rt").value,guests:$("#rg").value,note:$("#rnote").value});
+    $("#rform").hidden=true;const ok=$("#rok");ok.hidden=false;
+    ok.innerHTML='<div class="big">✅</div><h3 style="color:var(--green)">You’re booked!</h3><p id="rsum"></p><p>Save your code: <b id="rcode" style="color:var(--red);font-size:24px"></b></p>';
+    $("#rsum").textContent=`Table for ${r.guests} on ${r.date} at ${r.time}.`;$("#rcode").textContent=r.id}
+  catch(e){$("#rerr").textContent=(e.error||"Can’t reach the restaurant. Is the server running?")+(e.suggestions?.length?" Try: "+e.suggestions.join(", "):"");slots()}};
+watch();
+</script>
+</body>
+</html>
